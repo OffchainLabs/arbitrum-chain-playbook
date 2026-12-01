@@ -160,10 +160,16 @@ git clone --depth 1 \
   https://github.com/OffchainLabs/nitro.git nitro-remote-build
 cd nitro-remote-build
 
-# 2. Build the Docker image (~15-20 minutes)
+# 2. Put forge on PATH (foundryup no longer adds ~/.foundry/bin to ~/.bashrc,
+#    so the contracts stage fails with "forge: No such file or directory").
+#    Skipped automatically once the branch carries the fix.
+grep -q 'foundry/bin:' Dockerfile.malicious || \
+  perl -pi -e 'print qq{ENV PATH="/root/.foundry/bin:\${PATH}"\n} if /foundry\.paradigm\.xyz/' Dockerfile.malicious
+
+# 3. Build the Docker image (~15-20 minutes)
 docker build -f Dockerfile.malicious -t nitro-malicious-remote-test .
 
-# 3. Tag it for the playbook
+# 4. Tag it for the playbook
 docker tag nitro-malicious-remote-test nitro-malicious-playbook-challenge-demo:latest
 ```
 

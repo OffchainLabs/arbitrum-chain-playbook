@@ -108,6 +108,10 @@ git clone --depth 1 \
   --recurse-submodules --shallow-submodules \
   https://github.com/OffchainLabs/nitro.git /tmp/nitro-malicious-build
 cd /tmp/nitro-malicious-build
+# foundryup no longer adds ~/.foundry/bin to ~/.bashrc; without this the build
+# fails with "forge: No such file or directory". No-op once the branch is fixed.
+grep -q 'foundry/bin:' Dockerfile.malicious || \
+  perl -pi -e 'print qq{ENV PATH="/root/.foundry/bin:\${PATH}"\n} if /foundry\.paradigm\.xyz/' Dockerfile.malicious
 docker build -f Dockerfile.malicious -t nitro-malicious-remote-test .
 docker tag nitro-malicious-remote-test nitro-malicious-playbook-challenge-demo:latest
 
