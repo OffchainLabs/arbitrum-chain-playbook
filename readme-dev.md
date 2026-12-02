@@ -92,8 +92,7 @@ src/
 │   ├── types.ts                # Playbook interface
 │   ├── index.ts                # Playbook registry
 │   ├── runnerKit.ts            # Shared runner/chain-ops primitives
-│   ├── malicious-validator/    # Malicious validator playbook
-│   └── timeboost/              # Timeboost auction playbook
+│   └── malicious-validator/    # Malicious validator playbook
 ├── types/                      # Shared types
 │   ├── index.ts                # Enums, interfaces
 │   └── constants.ts            # Application constants

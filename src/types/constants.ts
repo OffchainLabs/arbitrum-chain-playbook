@@ -6,7 +6,7 @@
 // Docker Configuration
 // =============================================================================
 
-/** Standard Nitro node Docker image (default for the MAIN node + timeboost services) */
+/** Standard Nitro node Docker image (default for the MAIN node) */
 export const DOCKER_IMAGE = 'offchainlabs/nitro-node:v3.9.6-91bf578';
 
 /** Malicious validator image with ReadInboxMessage bit-flip support (Challenge Demo) — must be built locally */

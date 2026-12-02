@@ -188,7 +188,6 @@ ETH amounts in `params` are accepted as decimal strings (e.g. `"0.05"`) or numbe
 |---|---|---|
 | `malicious-validator` | `malicious-mint` | chain |
 | `malicious-validator` | `bold-challenge` | chain |
-| `timeboost` | `run-full-demo` | chain |
 
 **Output**:
 
