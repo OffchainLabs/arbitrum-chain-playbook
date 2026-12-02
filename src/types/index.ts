@@ -65,10 +65,7 @@ export interface NodeManagerLike {
   getNodes(): Map<string, NodeInstance>;
 
   // Node lifecycle
-  startNode(
-    type: NodeType,
-    options?: { dockerImage?: string; extraDockerArgs?: string[] },
-  ): Promise<NodeInstance | null>;
+  startNode(type: NodeType, options?: { dockerImage?: string }): Promise<NodeInstance | null>;
   stopNode(nodeId: string): Promise<boolean>;
   stopAllNodes(): Promise<void>;
   discoverExistingContainers(): Promise<void>;
