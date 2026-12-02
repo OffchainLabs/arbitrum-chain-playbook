@@ -45,15 +45,15 @@ describe('example scripts', () => {
 
 describe('envelope validation', () => {
   test('rejects a script missing required fields', () => {
-    const r = ScriptSchema.safeParse({ playbook: 'timeboost' });
+    const r = ScriptSchema.safeParse({ playbook: 'malicious-validator' });
     assert.equal(r.success, false);
   });
 
   test('rejects an unknown mode', () => {
     const r = ScriptSchema.safeParse({
       mode: 'warp-drive',
-      playbook: 'timeboost',
-      command: 'run-full-demo',
+      playbook: 'malicious-validator',
+      command: 'malicious-mint',
     });
     assert.equal(r.success, false);
   });
